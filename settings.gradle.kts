@@ -15,6 +15,7 @@ include("nms:v1_21_R7")
 include("nms:v26_1")
 include("nms:v26_2")
 include("nms:v26_3")
+include("nms:v26_4")
 // Addons
 include("addons:SkylliaOre")
 include("addons:SkylliaInsights")

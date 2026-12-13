@@ -46,6 +46,7 @@ dependencies {
     implementation(project(":nms:v26_1"))
     implementation(project(":nms:v26_2"))
     implementation(project(":nms:v26_3"))
+    implementation(project(":nms:v26_4"))
 }
 
 allprojects {
@@ -124,7 +125,7 @@ fun getGitCommitHash(): String {
     }
 }
 
-runPaper.folia.registerTask()
+//runPaper.folia.registerTask()
 
 val java25Launcher = javaToolchains.launcherFor {
     languageVersion.set(JavaLanguageVersion.of(25))
@@ -132,7 +133,7 @@ val java25Launcher = javaToolchains.launcherFor {
 
 tasks {
     runServer {
-        minecraftVersion("26.3")
+        minecraftVersion("26.4")
     }
 
     withType<xyz.jpenilla.runtask.task.AbstractRun>().configureEach {
@@ -189,7 +190,9 @@ modrinth {
         "26.1",
         "26.1.1",
         "26.1.2",
-        "26.2"
+        "26.2",
+        "26.3",
+        "26.4"
     )
 
     loaders.addAll("folia", "paper", "purpur")

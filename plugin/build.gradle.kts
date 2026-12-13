@@ -36,6 +36,7 @@ dependencies {
     compileOnly(project(":nms:v26_1"))
     compileOnly(project(":nms:v26_2"))
     compileOnly(project(":nms:v26_3"))
+    compileOnly(project(":nms:v26_4"))
 }
 java.disableAutoTargetJvm()
 
