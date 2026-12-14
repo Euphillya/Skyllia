@@ -14,6 +14,7 @@ import fr.euphyllia.skyllia.hook.HookBootstrap;
 import fr.euphyllia.skyllia.listeners.ListenersRegistrar;
 import fr.euphyllia.skyllia.papi.SkylliaExpansion;
 import fr.euphyllia.skyllia.sgbd.exceptions.DatabaseException;
+import fr.euphyllia.skyllia.utils.PermissionUtils;
 import fr.euphyllia.skyllia.utils.UpdateCheckerTask;
 import net.md_5.bungee.api.ChatColor;
 import org.apache.logging.log4j.Level;
@@ -52,7 +53,7 @@ public class Skyllia extends JavaPlugin {
         instance = this;
         context.ready();
         printStartupBanner();
-        File oldConfig = new File(getDataFolder(), "config.toml");
+        final File oldConfig = new File(getDataFolder(), "config.toml");
         if (oldConfig.exists()) {
             getLogger().severe("══════════════════════════════════════════════════════");
             getLogger().severe("          ❌ OUTDATED CONFIGURATION DETECTED ❌");
@@ -84,11 +85,12 @@ public class Skyllia extends JavaPlugin {
         this.interneAPI.getManagers().init();
 
         ConfigLoader.reloadConfigs();
+        PermissionUtils.registerIslandTypePermissions();
 
         this.interneAPI.initWorldModifier();
 
         // Register commands via CommandRegistrar
-        CommandRegistrar commandRegistrar = new CommandRegistrar(this);
+        final CommandRegistrar commandRegistrar = new CommandRegistrar(this);
         commandRegistrar.registerCommands();
 
         this.commandRegistry = commandRegistrar.getCommandRegistry();
@@ -126,7 +128,7 @@ public class Skyllia extends JavaPlugin {
         HookBootstrap.unregisterAll();
 
         if (this.interneAPI != null) {
-            var worldModifier = this.interneAPI.getWorldModifier();
+            final var worldModifier = this.interneAPI.getWorldModifier();
             if (worldModifier != null) {
                 worldModifier.shutdown();
             }
@@ -150,18 +152,18 @@ public class Skyllia extends JavaPlugin {
 
     private boolean loadConfigurations() {
         try {
-            for (String folder : new String[]{"config", "language", "schematics"}) {
+            for (final String folder : new String[]{"config", "language", "schematics"}) {
                 this.interneAPI.createAndCopyResources(getFile(), folder);
             }
 
             ConfigLoader.init(getDataFolder());
 
-            boolean ok = this.interneAPI.setupSGBD();
+            final boolean ok = this.interneAPI.setupSGBD();
             if (!ok) {
                 logger.error("[SGBD] setupSGBD() returned false (no exception). Check DB config/credentials/driver/reachability.");
             }
             return ok;
-        } catch (DatabaseException exception) {
+        } catch (final DatabaseException exception) {
             logger.log(Level.FATAL, exception, exception);
             return false;
         }
@@ -176,7 +178,7 @@ public class Skyllia extends JavaPlugin {
         try {
             this.interneAPI = new InterneAPI(this);
             return true;
-        } catch (UnsupportedMinecraftVersionException e) {
+        } catch (final UnsupportedMinecraftVersionException e) {
             logger.log(Level.FATAL, e.getMessage(), e);
             return false;
         }
@@ -188,28 +190,28 @@ public class Skyllia extends JavaPlugin {
         final String WHITE = "§f";
         final String SEP = VIOLET + "━".repeat(50);
 
-        String[][] info = {
+        final String[][] info = {
                 {"Version", getPluginMeta().getVersion()},
                 {"Server", Bukkit.getName() + WHITE + " (" + VIOLET + Bukkit.getVersion() + WHITE + ")"},
                 {"Thread Model", SkylliaAPI.isFolia() ? "Multi" : "Single"},
                 {"CPU Cores", String.valueOf(Runtime.getRuntime().availableProcessors())},
         };
 
-        List<String> lines = new ArrayList<>();
+        final List<String> lines = new ArrayList<>();
         lines.add(SEP);
         lines.add(VIOLET + center(getPluginMeta().getName() + " - " + getPluginMeta().getDescription(), 50));
         lines.add(SEP);
-        for (String[] entry : info)
+        for (final String[] entry : info)
             lines.add(GRAY + " » " + WHITE + entry[0] + ": " + VIOLET + entry[1]);
         lines.add(SEP);
 
-        ConsoleCommandSender console = Bukkit.getConsoleSender();
+        final ConsoleCommandSender console = Bukkit.getConsoleSender();
         lines.forEach(console::sendMessage);
     }
 
-    private String center(String text, int lineWidth) {
-        int textLength = ChatColor.stripColor(text).length();
-        int padding = (lineWidth - textLength) / 2;
+    private String center(final String text, final int lineWidth) {
+        final int textLength = ChatColor.stripColor(text).length();
+        final int padding = (lineWidth - textLength) / 2;
         return " ".repeat(Math.max(0, padding)) + text;
     }
 }

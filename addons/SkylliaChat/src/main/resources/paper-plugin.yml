@@ -12,3 +12,8 @@ dependencies:
       load: BEFORE
       required: true
       join-classpath: true
+
+permissions:
+  skylliachat.use:
+    description: "Use /is chat"
+    default: true

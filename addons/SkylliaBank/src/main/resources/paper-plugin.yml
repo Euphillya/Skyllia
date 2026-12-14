@@ -21,3 +21,17 @@ dependencies:
       load: BEFORE
       required: true
       join-classpath: true
+
+permissions:
+  skyllia.bank.balance:
+    description: "Use /is bank balance"
+    default: true
+  skyllia.bank.deposit:
+    description: "Use /is bank deposit"
+    default: true
+  skyllia.bank.withdraw:
+    description: "Use /is bank withdraw"
+    default: true
+  skyllia.bank.top:
+    description: "Use /is bank top"
+    default: true

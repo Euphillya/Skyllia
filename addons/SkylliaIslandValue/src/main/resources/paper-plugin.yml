@@ -17,3 +17,8 @@ dependencies:
       join-classpath: true
       load: BEFORE
       required: false
+
+permissions:
+  skyllia.island-value.command:
+    description: "Use /is level"
+    default: true

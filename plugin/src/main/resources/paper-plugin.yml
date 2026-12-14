@@ -69,3 +69,89 @@ dependencies:
       load: BEFORE
       required: false
       join-classpath: true
+
+permissions:
+  skyllia.island.command.access:
+    description: "Use /is access, /is trust and /is untrust"
+    default: true
+  skyllia.island.command.ban:
+    description: "Use /is ban"
+    default: true
+  skyllia.island.command.banlist:
+    description: "Use /is banlist"
+    default: true
+  skyllia.island.command.biome:
+    description: "Use /is biome (each biome also needs skyllia.island.command.biome.<biome>)"
+    default: true
+  skyllia.island.command.create:
+    description: "Use /is create (each island type also needs skyllia.island.command.create.<island type>)"
+    default: true
+  skyllia.island.command.delete:
+    description: "Use /is delete"
+    default: true
+  skyllia.island.command.delwarp:
+    description: "Use /is delwarp"
+    default: true
+  skyllia.island.command.demote:
+    description: "Use /is demote"
+    default: true
+  skyllia.island.command.expel:
+    description: "Use /is expel"
+    default: true
+  skyllia.island.command.flag:
+    description: "Use /is flag (each flag also needs skyllia.island.flag.<flag>)"
+    default: true
+  skyllia.island.command.home:
+    description: "Use /is home"
+    default: true
+  skyllia.island.command.info:
+    description: "Use /is info"
+    default: true
+  skyllia.island.command.invite:
+    description: "Use /is invite"
+    default: true
+  skyllia.island.command.kick:
+    description: "Use /is kick"
+    default: true
+  skyllia.island.command.leave:
+    description: "Use /is leave"
+    default: true
+  skyllia.island.command.permission:
+    description: "Use /is permission (each permission also needs skyllia.island.permission.<permission>)"
+    default: true
+  skyllia.island.command.promote:
+    description: "Use /is promote"
+    default: true
+  skyllia.island.command.sethome:
+    description: "Use /is sethome"
+    default: true
+  skyllia.island.command.setspawn:
+    description: "Use /is setspawn"
+    default: true
+  skyllia.island.command.setvisit:
+    description: "Use /is setvisit"
+    default: true
+  skyllia.island.command.setwarp:
+    description: "Use /is setwarp"
+    default: true
+  skyllia.island.command.tps:
+    description: "Use /is tps"
+    default: true
+  skyllia.island.command.transfer:
+    description: "Use /is transfer"
+    default: true
+  skyllia.island.command.unban:
+    description: "Use /is unban"
+    default: true
+  skyllia.island.command.visit:
+    description: "Use /is visit"
+    default: true
+  skyllia.island.command.warp:
+    description: "Use /is warp"
+    default: true
+  skylliaextra.command.setname:
+    description: "Use /is setname"
+    default: true
+  skylliaextra.command.setdescription:
+    description: "Use /is setdescription"
+    default: true
