@@ -93,14 +93,14 @@ public class PortalTeleportListener implements Listener {
                         playerLocation.getBlockY(),
                         center.getBlockZ()
                 );
-                player.teleportAsync(to, PlayerTeleportEvent.TeleportCause.PLUGIN).thenAccept(success -> {
-                    if (!success) return;
-                    ListenersUtils.applyPortalCooldown(player);
-                    player.setVelocity(new Vector(0, 0, 0));
-                    player.setFallDistance(0);
-                    applyWorldBorder(player, center, rayon);
-                });
             }
+            player.teleportAsync(to, PlayerTeleportEvent.TeleportCause.PLUGIN).thenAccept(success -> {
+                if (!success) return;
+                ListenersUtils.applyPortalCooldown(player);
+                player.setVelocity(new Vector(0, 0, 0));
+                player.setFallDistance(0);
+                applyWorldBorder(player, center, rayon);
+            });
         });
     }
 
