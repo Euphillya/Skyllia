@@ -7,6 +7,7 @@ import fr.euphyllia.skyllia.api.event.players.PlayerPrepareChangeWorldSkyblockEv
 import fr.euphyllia.skyllia.api.skyblock.Island;
 import fr.euphyllia.skyllia.api.utils.helper.RegionHelper;
 import fr.euphyllia.skyllia.configuration.ConfigLoader;
+import fr.euphyllia.skyllia.listeners.ListenersUtils;
 import fr.euphyllia.skyllia.utils.PlayerUtils;
 import fr.euphyllia.skyllia.utils.WorldUtils;
 import org.apache.logging.log4j.LogManager;
@@ -29,7 +30,7 @@ public class PortalTeleportListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onPlayerPrepareChangeWorldSkyblock(final PlayerPrepareChangeWorldSkyblockEvent event) {
         if (event.isCancelled()) return;
-        Player player = event.getPlayer();
+        final Player player = event.getPlayer();
         if (event.getPortalType() == PlayerPrepareChangeWorldSkyblockEvent.PortalType.NETHER) {
             teleportOtherWorld(player, event);
         } else if (event.getPortalType() == PlayerPrepareChangeWorldSkyblockEvent.PortalType.END) {
@@ -37,15 +38,15 @@ public class PortalTeleportListener implements Listener {
         }
     }
 
-    private void teleportOtherWorld(Player player, PlayerPrepareChangeWorldSkyblockEvent event) {
-        Island island = SkylliaAPI.getIslandByPlayerId(player.getUniqueId());
+    private void teleportOtherWorld(final Player player, final PlayerPrepareChangeWorldSkyblockEvent event) {
+        final Island island = SkylliaAPI.getIslandByPlayerId(player.getUniqueId());
         if (island == null) {
             ConfigLoader.language.sendMessage(player, "island.player.no-island");
             return;
         }
 
-        WorldConfig worldConfig = event.getWorldConfig();
-        String portalRedirectWorldName = switch (event.getPortalType()) {
+        final WorldConfig worldConfig = event.getWorldConfig();
+        final String portalRedirectWorldName = switch (event.getPortalType()) {
             case NETHER -> worldConfig.getPortalNether();
             case END -> worldConfig.getPortalEnd();
             default -> null;
@@ -61,24 +62,24 @@ public class PortalTeleportListener implements Listener {
             return;
         }
 
-        World world = Bukkit.getWorld(portalRedirectWorldName);
+        final World world = Bukkit.getWorld(portalRedirectWorldName);
         if (world == null) {
             logger.error("The {} world is not loaded or does not exist!", portalRedirectWorldName);
             return;
         }
 
-        Location playerLocation = player.getLocation();
+        final Location playerLocation = player.getLocation();
 
-        Location center = RegionHelper.getCenterRegion(world, island.getRegionCoordinate().x(), island.getRegionCoordinate().z());
-        double rayon = island.getSize();
+        final Location center = RegionHelper.getCenterRegion(world, island.getRegionCoordinate().x(), island.getRegionCoordinate().z());
+        final double rayon = island.getSize();
 
         world.getChunkAtAsync(playerLocation.getBlockX() >> 4, playerLocation.getBlockZ() >> 4, false, false).thenAccept(ignored -> {
-            Location initialLocation = findSafeLocation(world,
+            final Location initialLocation = findSafeLocation(world,
                     playerLocation.getBlockX(),
                     playerLocation.getBlockY(),
                     playerLocation.getBlockZ()
             );
-            PlayerChangeWorldSkyblockEvent worldSkyblockEvent = new PlayerChangeWorldSkyblockEvent(
+            final PlayerChangeWorldSkyblockEvent worldSkyblockEvent = new PlayerChangeWorldSkyblockEvent(
                     player, event.getPortalType(), initialLocation, true
             );
             worldSkyblockEvent.callEvent();
@@ -86,21 +87,15 @@ public class PortalTeleportListener implements Listener {
             Location to = worldSkyblockEvent.getTo();
 
             if (to == null || !WorldUtils.isSafeLocation(to)) {
-                Location fallbackLocation = findSafeLocation(
+                to = findSafeLocation(
                         world,
-                        center.getX(),
+                        center.getBlockX(),
                         playerLocation.getBlockY(),
-                        center.getZ()
+                        center.getBlockZ()
                 );
-                player.teleportAsync(fallbackLocation, PlayerTeleportEvent.TeleportCause.PLUGIN).thenAccept(success -> {
-                    if (!success) return;
-                    player.setVelocity(new Vector(0, 0, 0));
-                    player.setFallDistance(0);
-                    applyWorldBorder(player, center, rayon);
-                });
-            } else {
                 player.teleportAsync(to, PlayerTeleportEvent.TeleportCause.PLUGIN).thenAccept(success -> {
                     if (!success) return;
+                    ListenersUtils.applyPortalCooldown(player);
                     player.setVelocity(new Vector(0, 0, 0));
                     player.setFallDistance(0);
                     applyWorldBorder(player, center, rayon);
@@ -109,7 +104,7 @@ public class PortalTeleportListener implements Listener {
         });
     }
 
-    private void applyWorldBorder(Player player, Location center, double size) {
+    private void applyWorldBorder(final Player player, final Location center, final double size) {
         if (PlayerUtils.hasPermission(player, "skyllia.island.worldborder.bypass")) return;
         WorldBorder border = player.getWorldBorder();
         if (border == null) {
@@ -120,11 +115,11 @@ public class PortalTeleportListener implements Listener {
         player.setWorldBorder(border);
     }
 
-    private Location findSafeLocation(World world, double x, double startY, double z) {
-        int maxY = world.getMaxHeight() - 2;
-        int y = (int) Math.clamp(startY, world.getMinHeight(), maxY);
+    private Location findSafeLocation(final World world, final int blockX, final int startY, final int blockZ) {
+        final int maxY = world.getMaxHeight() - 2;
+        int y = Math.clamp(startY, world.getMinHeight(), maxY);
 
-        Location candidate = new Location(world, x, y, z);
+        final Location candidate = new Location(world, blockX + 0.5, y, blockZ + 0.5);
         while (y <= maxY) {
             candidate.setY(y);
             if (WorldUtils.isSafeLocation(candidate)) {
