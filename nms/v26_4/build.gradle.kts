@@ -5,7 +5,7 @@ plugins {
 
 dependencies {
     paperweight.paperDevBundle("26.4.build.+")
-    compileOnly(project(":nms:v1_21_R7"))
+    compileOnly(project(":nms:v26_3"))
     compileOnly(project(":api"))
 }
 

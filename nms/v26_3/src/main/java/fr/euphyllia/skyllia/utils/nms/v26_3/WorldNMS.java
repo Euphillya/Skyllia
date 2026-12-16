@@ -373,6 +373,49 @@ public class WorldNMS extends fr.euphyllia.skyllia.api.utils.nms.WorldNMS {
         chunk.markUnsaved();
     }
 
+    public static double @Nullable [] getTPSHelper(final Location location) {
+        return Bukkit.getRegionTPS(location);
+    }
+
+    public static double @Nullable [] getTPSHelper(final Chunk chunk) {
+        return Bukkit.getRegionTPS(chunk);
+    }
+
+    public static double @Nullable [] getAverageTickTimesHelper(final Location location) {
+        if (location.getWorld() == null) {
+            return null;
+        }
+        final int x = location.blockX() >> 4;
+        final int z = location.blockZ() >> 4;
+        final ServerLevel world = ((CraftWorld) location.getWorld()).getHandle();
+        return getAverageTickTimes(world, x, z);
+    }
+
+    public static double @Nullable [] getAverageTickTimesHelper(final Chunk chunk) {
+        final int x = chunk.getX();
+        final int z = chunk.getZ();
+        final ServerLevel world = ((CraftWorld) chunk.getWorld()).getHandle();
+        return getAverageTickTimes(world, x, z);
+    }
+
+    private static double @Nullable [] getAverageTickTimes(final ServerLevel world, final int x, final int z) {
+        io.papermc.paper.threadedregions.ThreadedRegionizer.ThreadedRegion<io.papermc.paper.threadedregions.TickRegions.TickRegionData, io.papermc.paper.threadedregions.TickRegions.TickRegionSectionData>
+                region = world.regioniser.getRegionAtUnsynchronised(x, z);
+        if (region == null) {
+            return null;
+        }
+        io.papermc.paper.threadedregions.TickRegions.TickRegionData regionData = region.getData();
+        final io.papermc.paper.threadedregions.TickRegionScheduler.RegionScheduleHandle regionScheduleHandle = regionData.getRegionSchedulingHandle();
+        final long currTime = System.nanoTime();
+        return new double[]{
+                regionScheduleHandle.getTickReport5s(currTime).timePerTickData().segmentAll().average() / 1.0E6,
+                regionScheduleHandle.getTickReport15s(currTime).timePerTickData().segmentAll().average() / 1.0E6,
+                regionScheduleHandle.getTickReport1m(currTime).timePerTickData().segmentAll().average() / 1.0E6,
+                regionScheduleHandle.getTickReport5m(currTime).timePerTickData().segmentAll().average() / 1.0E6,
+                regionScheduleHandle.getTickReport15m(currTime).timePerTickData().segmentAll().average() / 1.0E6,
+        };
+    }
+
     /**
      * Gets the current location TPS.
      *
@@ -381,7 +424,7 @@ public class WorldNMS extends fr.euphyllia.skyllia.api.utils.nms.WorldNMS {
      */
     @Override
     public double @Nullable [] getTPS(final Location location) {
-        return fr.euphyllia.skyllia.utils.nms.v1_21_R7.WorldNMS.getTPSHelper(location);
+        return getTPSHelper(location);
     }
 
     /**
@@ -392,7 +435,7 @@ public class WorldNMS extends fr.euphyllia.skyllia.api.utils.nms.WorldNMS {
      */
     @Override
     public double @Nullable [] getTPS(final Chunk chunk) {
-        return fr.euphyllia.skyllia.utils.nms.v1_21_R7.WorldNMS.getTPSHelper(chunk);
+        return getTPSHelper(chunk);
     }
 
     /**
@@ -403,7 +446,7 @@ public class WorldNMS extends fr.euphyllia.skyllia.api.utils.nms.WorldNMS {
      */
     @Override
     public double @Nullable [] getAverageTickTimes(final Location location) {
-        return fr.euphyllia.skyllia.utils.nms.v1_21_R7.WorldNMS.getAverageTickTimesHelper(location);
+        return getAverageTickTimesHelper(location);
     }
 
     /**
@@ -414,7 +457,7 @@ public class WorldNMS extends fr.euphyllia.skyllia.api.utils.nms.WorldNMS {
      */
     @Override
     public double @Nullable [] getAverageTickTimes(final Chunk chunk) {
-        return fr.euphyllia.skyllia.utils.nms.v1_21_R7.WorldNMS.getAverageTickTimesHelper(chunk);
+        return getAverageTickTimesHelper(chunk);
     }
 
     @Override

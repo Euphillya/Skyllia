@@ -379,7 +379,7 @@ public class WorldNMS extends fr.euphyllia.skyllia.api.utils.nms.WorldNMS {
      */
     @Override
     public double @Nullable [] getTPS(final Location location) {
-        return fr.euphyllia.skyllia.utils.nms.v1_21_R7.WorldNMS.getTPSHelper(location);
+        return fr.euphyllia.skyllia.utils.nms.v26_3.WorldNMS.getTPSHelper(location);
     }
 
     /**
@@ -390,7 +390,7 @@ public class WorldNMS extends fr.euphyllia.skyllia.api.utils.nms.WorldNMS {
      */
     @Override
     public double @Nullable [] getTPS(final Chunk chunk) {
-        return fr.euphyllia.skyllia.utils.nms.v1_21_R7.WorldNMS.getTPSHelper(chunk);
+        return fr.euphyllia.skyllia.utils.nms.v26_3.WorldNMS.getTPSHelper(chunk);
     }
 
     /**
@@ -401,7 +401,7 @@ public class WorldNMS extends fr.euphyllia.skyllia.api.utils.nms.WorldNMS {
      */
     @Override
     public double @Nullable [] getAverageTickTimes(final Location location) {
-        return fr.euphyllia.skyllia.utils.nms.v1_21_R7.WorldNMS.getAverageTickTimesHelper(location);
+        return fr.euphyllia.skyllia.utils.nms.v26_3.WorldNMS.getAverageTickTimesHelper(location);
     }
 
     /**
@@ -412,7 +412,7 @@ public class WorldNMS extends fr.euphyllia.skyllia.api.utils.nms.WorldNMS {
      */
     @Override
     public double @Nullable [] getAverageTickTimes(final Chunk chunk) {
-        return fr.euphyllia.skyllia.utils.nms.v1_21_R7.WorldNMS.getAverageTickTimesHelper(chunk);
+        return fr.euphyllia.skyllia.utils.nms.v26_3.WorldNMS.getAverageTickTimesHelper(chunk);
     }
 
     @Override
