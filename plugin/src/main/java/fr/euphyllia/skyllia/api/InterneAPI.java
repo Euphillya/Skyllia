@@ -103,7 +103,7 @@ public class InterneAPI {
             case "26.1", "26.1.1", "26.1.2" -> "fr.euphyllia.skyllia.utils.nms.v26_1.";
             case "26.2" -> "fr.euphyllia.skyllia.utils.nms.v26_2.";
             case "26.3" -> "fr.euphyllia.skyllia.utils.nms.v26_3.";
-            case "26.4" -> "fr.euphyllia.skyllia.utils.nms.v26_4.";
+            case "26.4", "26.4.1" -> "fr.euphyllia.skyllia.utils.nms.v26_4.";
             default ->
                     throw new UnsupportedMinecraftVersionException("Unsupported Minecraft version: " + minecraftVersion);
         };
