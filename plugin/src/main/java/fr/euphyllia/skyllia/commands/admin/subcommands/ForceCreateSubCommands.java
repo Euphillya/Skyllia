@@ -192,8 +192,14 @@ public class ForceCreateSubCommands implements SubCommandInterface {
                                 island.setBuildHeight(worldName, HeightType.MAX, setting.maxBuildHeight());
                             }
                             if (first) {
-                                island.addWarps("home", center, true);
-                                island.setSpawnLocation(center);
+                                Location spawnLoc = new Location(
+                                        center.getWorld(),
+                                        center.getBlockX() + 0.5,
+                                        center.getY(),
+                                        center.getBlockZ() + 0.5
+                                );
+                                island.addWarps("home", spawnLoc, true);
+                                island.setSpawnLocation(spawnLoc);
 
                                 Skyllia.getInstance().getInterneAPI()
                                         .getSkyblockManager()
@@ -204,8 +210,7 @@ public class ForceCreateSubCommands implements SubCommandInterface {
                                 // Téléportation si le joueur est en ligne
                                 Player onlineOwner = Bukkit.getPlayer(ownerId);
                                 if (onlineOwner != null) {
-                                    Location spawnLoc = center.clone().add(0, 0.5, 0);
-                                    onlineOwner.teleportAsync(spawnLoc,
+                                    onlineOwner.teleportAsync(spawnLoc.clone(),
                                             org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.PLUGIN);
                                 }
                             }

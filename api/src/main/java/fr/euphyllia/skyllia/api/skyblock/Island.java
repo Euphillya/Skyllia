@@ -425,8 +425,8 @@ public abstract class Island {
      * </ol>
      * The returned location is a defensive copy and is never {@code null} as long
      * as the world is valid. It already represents the exact teleport position
-     * (including block-center X/Z when set via {@code /is setspawn}), so callers
-     * can teleport players directly to it without adding a Y offset.
+     * (centered on X/Z), so callers can teleport players directly to it without
+     * adding a Y offset.
      * </p>
      *
      * @param world The {@link World} for which to resolve the spawn.
@@ -440,7 +440,16 @@ public abstract class Island {
                 return loc.clone();
             }
         }
-        return getCenterLocation(world);
+        Location center = getCenterLocation(world);
+        if (center == null) return null;
+        return new Location(
+                center.getWorld(),
+                center.getBlockX() + 0.5,
+                center.getY(),
+                center.getBlockZ() + 0.5,
+                center.getYaw(),
+                center.getPitch()
+        );
     }
 
     /**
