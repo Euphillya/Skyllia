@@ -75,7 +75,16 @@ public class SetSpawnSubCommand implements SubCommandInterface {
             return;
         }
 
-        boolean success = island.setSpawnLocation(playerLocation);
+        Location spawnLocation = new Location(
+                playerLocation.getWorld(),
+                playerLocation.getBlockX() + 0.5,
+                playerLocation.getY(),
+                playerLocation.getBlockZ() + 0.5,
+                playerLocation.getYaw(),
+                playerLocation.getPitch()
+        );
+
+        boolean success = island.setSpawnLocation(spawnLocation);
         if (success) {
             ConfigLoader.language.sendMessage(player, "island.spawn.set.success");
         } else {

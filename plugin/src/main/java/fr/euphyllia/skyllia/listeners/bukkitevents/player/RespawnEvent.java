@@ -52,7 +52,7 @@ public class RespawnEvent implements Listener {
         if (island != null) {
             Location spawn = island.getSpawnLocation(islandWorld);
             if (spawn != null && spawn.getWorld() != null) {
-                return spawn.add(0, 0.5, 0);
+                return spawn;
             }
         }
 

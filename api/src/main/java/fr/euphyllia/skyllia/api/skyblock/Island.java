@@ -424,9 +424,9 @@ public abstract class Island {
      *     {@code world}, which acts as the always-available default spawn.</li>
      * </ol>
      * The returned location is a defensive copy and is never {@code null} as long
-     * as the world is valid. Callers that want the player to stand on top of the
-     * spawn block should add a {@code +0.5} Y offset themselves, mirroring the
-     * behaviour of {@code /is home}.
+     * as the world is valid. It already represents the exact teleport position
+     * (including block-center X/Z when set via {@code /is setspawn}), so callers
+     * can teleport players directly to it without adding a Y offset.
      * </p>
      *
      * @param world The {@link World} for which to resolve the spawn.
