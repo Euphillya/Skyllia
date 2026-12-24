@@ -179,15 +179,21 @@ public class CreateSubCommand implements SubCommandInterface {
                                 island.setBuildHeight(worldName, HeightType.MAX, setting.maxBuildHeight());
                             }
                             if (first) {
-                                island.addWarps("home", center, true);
-                                island.setSpawnLocation(center);
+                                Location spawnLoc = new Location(
+                                        center.getWorld(),
+                                        center.getBlockX() + 0.5,
+                                        center.getY(),
+                                        center.getBlockZ() + 0.5
+                                );
+                                island.addWarps("home", spawnLoc, true);
+                                island.setSpawnLocation(spawnLoc);
 
                                 Skyllia.getInstance().getInterneAPI()
                                         .getSkyblockManager()
                                         .cacheIslandAndIndex(island);
 
                                 new SkyblockLoadEvent(island).callEvent();
-                                return teleportAndApplyBorder(player, island, center);
+                                return teleportAndApplyBorder(player, island, center, spawnLoc);
                             }
                             return CompletableFuture.completedFuture(null);
                         }, command -> Bukkit.getAsyncScheduler().runNow(Skyllia.getInstance(), scheduledTask -> command.run()));
@@ -196,9 +202,8 @@ public class CreateSubCommand implements SubCommandInterface {
         return chain;
     }
 
-    private CompletableFuture<Void> teleportAndApplyBorder(Player player, Island island, Location center) {
-        Location spawnLoc = center.clone().add(0, 0.5, 0);
-        return player.teleportAsync(spawnLoc, PlayerTeleportEvent.TeleportCause.PLUGIN)
+    private CompletableFuture<Void> teleportAndApplyBorder(Player player, Island island, Location center, Location spawnLoc) {
+        return player.teleportAsync(spawnLoc.clone(), PlayerTeleportEvent.TeleportCause.PLUGIN)
                 .thenAccept(successTeleport -> {
                     if (!successTeleport) {
                         return;

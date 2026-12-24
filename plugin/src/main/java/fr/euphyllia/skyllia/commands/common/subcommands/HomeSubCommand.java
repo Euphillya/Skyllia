@@ -60,7 +60,6 @@ public class HomeSubCommand implements SubCommandInterface {
             } else {
                 loc = island.getSpawnLocation(islandWorld);
             }
-            loc.add(0, 0.5, 0);
 
             player.teleportAsync(loc, PlayerTeleportEvent.TeleportCause.PLUGIN).thenRun(() -> {
                 player.setVelocity(new Vector(0, 0, 0));

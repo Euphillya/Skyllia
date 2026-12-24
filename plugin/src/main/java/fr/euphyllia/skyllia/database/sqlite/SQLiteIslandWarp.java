@@ -63,13 +63,15 @@ public class SQLiteIslandWarp extends IslandWarpQuery {
 
     @Override
     public Boolean updateWarp(UUID islandId, String warpName, Location location) {
+        if (location == null || location.getWorld() == null) return false;
+
         int affected = SQLExecute.update(databaseLoader, UPSERT_WARPS, List.of(
                 islandId.toString(),
                 warpName,
                 location.getWorld().getName(),
-                location.getBlockX(),
-                location.getBlockY(),
-                location.getBlockZ(),
+                location.getX(),
+                location.getY(),
+                location.getZ(),
                 location.getPitch(),
                 location.getYaw()
         ));
