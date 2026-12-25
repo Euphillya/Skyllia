@@ -23,10 +23,10 @@ Skyllia gives every player or team their own island, on Folia and on Paper. Isla
 
 | Area | What you get |
 |---|---|
-| Islands | Your own schematics, a configurable distance between islands, warps, custom names, per-island biomes and game rules |
+| Islands | Your own schematics through WorldEdit, FAWE or the built-in system, a configurable distance between islands, warps, custom names, per-island biomes and game rules |
 | Worlds | Overworld, Nether and End, each configurable, with portals between them |
-| Members | Six roles with their own permissions, invitations, temporary trust and island bans |
-| Storage | SQLite out of the box, MariaDB or PostgreSQL for bigger servers |
+| Members | Six roles with more than 50 permissions, invitations that expire, temporary trust and island bans. Addons can add their own permissions |
+| Storage | SQLite out of the box, MariaDB or PostgreSQL for bigger servers, with a HikariCP connection pool |
 | Developers | An API for islands, permissions, flags and your own subcommands |
 
 ### Roles
